@@ -385,4 +385,5 @@ scene.camera.data.ortho_scale = 4.245
 aim(scene.camera, (0.255, 0, 1.918))
 if "BLEND" in os.environ:
     bpy.ops.wm.save_as_mainfile(filepath=os.environ["BLEND"], compress=True)
-bpy.ops.render.render(write_still=True)
+if __name__ == "__main__":
+    bpy.ops.render.render(write_still=True)

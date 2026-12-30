@@ -2,7 +2,19 @@
 
 <img src="Assets/Siamese.png" alt="戴红项圈和金铃铛的蓝眼睛暹罗猫" width="200">
 
-一只可以拖动的 macOS 桌宠。猫咪以 200 × 200 点的透明浮窗显示，默认在屏幕右下角。图像由 Blender 模型预先渲染，运行时使用 Swift 和 AppKit，无需安装 Blender。
+一只可以拖动的 Windows 和 macOS 桌宠。猫咪以 200 × 200 逻辑像素的透明浮窗显示，默认在屏幕右下角。两个版本共用 Blender 预渲染的暹罗猫图片，运行时无需安装 Blender。
+
+## 在 Windows 上运行
+
+支持 Windows 10（1703 或更高版本）和 Windows 11 的 x64 系统。
+
+- **已有可执行文件**　双击 `DesktopPet.exe`。图片已内置，可单独复制到其他文件夹，无需安装运行库。
+- **从源码构建**　下载 [Zig 0.14.1](https://ziglang.org/download/#release-0.14.1) 的 Windows x86_64 版本，解压并将 `zig.exe` 所在目录加入 `PATH`。在项目根目录双击 `Run.cmd`，首次编译可能需要几分钟。之后可以直接运行 `build\DesktopPet.exe`。
+- **只构建**　在项目根目录的 PowerShell 或命令提示符中运行 `.\Run.cmd --build-only`。再次构建前，请先退出旧版本。
+
+按住猫咪用鼠标左键拖动，松开后停在原处。透明区域可以点击下方窗口。应用不显示任务栏图标，右键点击猫咪，选择「退出桌宠」（非中文系统显示「Exit DesktopPet」）。
+
+Windows 版使用 Win32 分层窗口和 Windows Imaging Component。修改造型后，重新构建会嵌入新的 `Assets/Siamese.png`，文件图标由 `Assets/Siamese.ico` 单独提供。
 
 ## 在 Mac 上运行
 

@@ -1,3 +1,6 @@
 1 ICON "Assets/Siamese.ico"
 1 RCDATA "Assets/Siamese.png"
 2 RCDATA "Assets/Interaction.png"
+3 RCDATA "Assets/Fetch.png"
+4 RCDATA "Assets/Toy.png"
+5 RCDATA "Assets/Ground.png"

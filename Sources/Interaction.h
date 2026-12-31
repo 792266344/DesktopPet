@@ -1,15 +1,29 @@
 #ifndef DESKTOP_PET_INTERACTION_H
 #define DESKTOP_PET_INTERACTION_H
 
-// Both clients use bottom-left coordinates, measured in logical points.
+#include "Toy.h"
+
+// Both clients use top-left coordinates, measured in logical points.
 enum { PetSize = 200, TileSize = 160, TilesPerRow = 8 };
 
 static inline int petHitsBand(double x, double y) {
-    double dx = x - 19, dy = y - 20;
+    double dx = x - BandX, dy = y - BandY;
     return dx * dx + dy * dy <= 18 * 18;
 }
 
-// Tile 0 is the idle button. Playback uses elapsed time so delayed callbacks
+// Horizontal flicks choose a side. When aiming upward, split the two rays
+// from the band to the eyes so dragging directly onto either eye also works.
+static inline int petEye(double dx, double dy) {
+    if (hypot(dx, dy) < 8) return -1;
+    return dx > 0.69 * fmax(0, -dy);
+}
+
+enum { ReleaseMs = 750 };
+static inline int petStretch(double ms) {
+    return 1 + (int)(17 * petClamp(ms / HoldMs, 0, 1));
+}
+
+// Tile 0 is the resting band. Playback uses elapsed time so delayed callbacks
 // can skip a frame without changing the duration of the reaction.
 static inline int petFrame(int elapsedMs, int right) {
     if (elapsedMs < 0 || elapsedMs >= 3000) return 0;

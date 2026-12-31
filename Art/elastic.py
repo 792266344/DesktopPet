@@ -103,15 +103,6 @@ def loop(center, long, short, angle, thickness, mat):
         )
 
 
-def button(scale):
-    x, y = 19, 180
-    if scale < 0.01:
-        return
-    sphere((x, y, -5), (17.6 * scale, 17.6 * scale, 2), teal)
-    sphere((x, y - 0.9, -3.5), (16.6 * scale, 16.6 * scale, 2), cream)
-    loop(Vector((x, y - 0.8, -2.7)), 16 * scale, 16 * scale, 0, scale, aqua)
-
-
 def smooth(t):
     n = max(0, min(1, t))
     return n * n * (3 - 2 * n)
@@ -149,17 +140,16 @@ def glove(reach, pull, release):
 def windup(frame):
     reach = smooth(frame / 7)
     pull = smooth((frame - 6) / 11)
-    button(1 - smooth((frame - 4) / 6))
     thumb, index = glove(reach, pull, 0)
     caught = smooth((frame - 4) / 4)
-    center = Vector((19, 180, 25)).lerp((thumb + index) * 0.5, caught)
+    center = Vector((23, 183, 25)).lerp((thumb + index) * 0.5, caught)
     center.z = 25
     d = index - thumb
-    tilt = -0.52 * (1 - caught) + math.atan2(d.y, d.x) * caught
+    tilt = -0.14 * (1 - caught) + math.atan2(d.y, d.x) * caught
     loop(
         center,
-        11 * (1 - caught) + (d.length / 2 + 4.7) * caught,
-        8 - 3 * pull,
+        12.5 * (1 - caught) + (d.length / 2 + 4.7) * caught,
+        5.3 + 2.7 * caught - 3 * pull,
         tilt,
         2.25 - 0.72 * pull,
         pink,
@@ -197,13 +187,12 @@ def launch(i, right):
                 white,
             )
     else:
-        # A brief rebound followed by a gravity arc back to the button.
+        # A brief rebound followed by a gravity arc back to the ground.
         t = (i - 6) / 9
-        p = goal.lerp(Vector((19, 180, 28)), t)
+        p = goal.lerp(Vector((23, 183, 28)), t)
         p.y -= 36 * 4 * t * (1 - t)
         p.x += 16 * sin(pi * t)
-        button(smooth((i - 12) / 3))
-        loop(p, 11, 4 + 4 * t, -0.52 + 2 * pi * t, 2.25, pink)
+        loop(p, 11 + 1.5 * t, 4 + 1.3 * t, -0.14 + 2 * pi * t, 2.25, pink)
     if 5 <= i < 10:
         t = (i - 5) / 5
         for k in range(7):
@@ -224,10 +213,11 @@ def render(frame):
     active.clear()
 
 
-for frame in range(19):
-    windup(frame)
-    render(frame)
-for right in [False, True]:
-    for i in range(16):
-        launch(i, right)
-        render(19 + i + 16 * right)
+if __name__ == "__main__":
+    for frame in range(19):
+        windup(frame)
+        render(frame)
+    for right in [False, True]:
+        for i in range(16):
+            launch(i, right)
+            render(19 + i + 16 * right)
